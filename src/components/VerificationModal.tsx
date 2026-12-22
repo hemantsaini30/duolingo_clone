@@ -9,8 +9,8 @@ type VerificationModalProps = {
   visible: boolean;
   email: string;
   onClose: () => void;
-  // Called as soon as the last digit is entered
-  onComplete: () => void;
+  // Called as soon as the last digit is entered, with the full code
+  onComplete: (code: string) => void;
 };
 
 export function VerificationModal({ visible, email, onClose, onComplete }: VerificationModalProps) {
@@ -23,7 +23,7 @@ export function VerificationModal({ visible, email, onClose, onComplete }: Verif
 
     if (digits.length === CODE_LENGTH) {
       setCode("");
-      onComplete();
+      onComplete(digits);
     }
   };
 

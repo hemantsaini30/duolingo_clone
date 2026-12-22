@@ -6,22 +6,23 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { VerificationModal } from "@/components/VerificationModal";
 import { images } from "@/constants/images";
+import { useAuthFlow, type AuthMode, type SocialStrategy } from "@/hooks/useAuthFlow";
 import { colors, fontFamily } from "@/theme";
 
 type AuthScreenProps = {
   title: string;
   subtitle: string;
   submitLabel: string;
-  showPassword: boolean;
+  mode: AuthMode;
   footerText: string;
   footerLinkLabel: string;
   footerHref: Href;
 };
 
-const socialButtons = [
-  { label: "Continue with Google", icon: images.iconGoogle },
-  { label: "Continue with Facebook", icon: images.iconFacebook },
-  { label: "Continue with Apple", icon: images.iconApple },
+const socialButtons: { label: string; icon: number; strategy: SocialStrategy }[] = [
+  { label: "Continue with Google", icon: images.iconGoogle, strategy: "oauth_google" },
+  { label: "Continue with Facebook", icon: images.iconFacebook, strategy: "oauth_facebook" },
+  { label: "Continue with Apple", icon: images.iconApple, strategy: "oauth_apple" },
 ];
 
 // Shared layout for the Sign Up and Sign In screens
@@ -29,7 +30,7 @@ export function AuthScreen({
   title,
   subtitle,
   submitLabel,
-  showPassword,
+  mode,
   footerText,
   footerLinkLabel,
   footerHref,
@@ -39,9 +40,30 @@ export function AuthScreen({
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [verificationVisible, setVerificationVisible] = useState(false);
 
-  const handleVerified = () => {
-    setVerificationVisible(false);
-    router.replace("/");
+  const { loading, sendCode, verifyCode, signInWithSocial } = useAuthFlow(mode);
+  const showPassword = mode === "sign-up";
+
+  // After a reload there may be no screen to go back to, so fall back to onboarding
+  const handleBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/onboarding");
+    }
+  };
+
+  // Open the code modal once Clerk has emailed the code
+  const handleSubmit = async () => {
+    if (await sendCode(email, password)) {
+      setVerificationVisible(true);
+    }
+  };
+
+  // On success the root layout switches to the home route, so the modal only needs closing
+  const handleCodeComplete = async (code: string) => {
+    if (await verifyCode(code)) {
+      setVerificationVisible(false);
+    }
   };
 
   return (
@@ -55,7 +77,7 @@ export function AuthScreen({
           {/* Back button */}
           <TouchableOpacity
             activeOpacity={0.6}
-            onPress={() => router.back()}
+            onPress={handleBack}
             hitSlop={16}
             className="h-10 w-10 justify-center"
           >
@@ -124,7 +146,8 @@ export function AuthScreen({
           {/* Main button */}
           <TouchableOpacity
             activeOpacity={0.85}
-            onPress={() => setVerificationVisible(true)}
+            onPress={handleSubmit}
+            disabled={loading}
             className="button--auth mt-[22px]"
           >
             <Text className="button__label">{submitLabel}</Text>
@@ -137,15 +160,24 @@ export function AuthScreen({
             <View className="h-px flex-1 bg-border" />
           </View>
 
-          {/* Social auth (UI only for now) */}
+          {/* Social auth */}
           <View className="mt-5 gap-2">
             {socialButtons.map((button) => (
-              <TouchableOpacity key={button.label} activeOpacity={0.7} className="button--social">
+              <TouchableOpacity
+                key={button.label}
+                activeOpacity={0.7}
+                onPress={() => signInWithSocial(button.strategy)}
+                disabled={loading}
+                className="button--social"
+              >
                 <Image source={button.icon} style={styles.socialIcon} contentFit="contain" />
                 <Text className="button__label--social">{button.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
+
+          {/* Required by Clerk for sign-ups on web. It is not shown on iOS and Android. */}
+          <View nativeID="clerk-captcha" />
         </View>
 
         {/* Footer pinned to the bottom of the screen */}
@@ -161,7 +193,7 @@ export function AuthScreen({
         visible={verificationVisible}
         email={email}
         onClose={() => setVerificationVisible(false)}
-        onComplete={handleVerified}
+        onComplete={handleCodeComplete}
       />
     </SafeAreaView>
   );

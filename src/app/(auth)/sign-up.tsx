@@ -6,7 +6,7 @@ export default function SignUp() {
       title="Create your account"
       subtitle="Start your language journey today ✨"
       submitLabel="Sign Up"
-      showPassword
+      mode="sign-up"
       footerText="Already have an account?"
       footerLinkLabel="Log in"
       footerHref="/sign-in"
