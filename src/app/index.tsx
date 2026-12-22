@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Link } from "expo-router";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { images } from "@/constants/images";
@@ -40,7 +41,7 @@ const typeClassNames: Record<TypeStyleName, string> = {
   caption: "type--caption",
 };
 
-const weightLabels = { regular: "Regular", medium: "Medium", semibold: "SemiBold", bold: "Bold" };
+const weightLabels = { regular: "Regular", medium: "Medium", semibold: "SemiBold", bold: "Bold", extrabold: "ExtraBold", black: "Black" };
 
 type Swatch = { name: string; hex: string; className: string };
 
@@ -75,6 +76,12 @@ export default function Index() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
+        <Link href="/onboarding" asChild>
+          <TouchableOpacity activeOpacity={0.85} className="button--primary mb-5">
+            <Text className="button__label">Open onboarding</Text>
+          </TouchableOpacity>
+        </Link>
+
         <Card title="Brand">
           <View className="flex-row items-center justify-center">
             <Image source={images.mascotLogo} style={styles.logo} contentFit="contain" />

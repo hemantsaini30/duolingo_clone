@@ -27,9 +27,16 @@
   --color-surface: #f6f7fb;
   --color-background: #ffffff;
 
+  /* Speech bubble tints (onboarding illustration) */
+  --color-bubble-blue: #eaf3ff;
+  --color-bubble-purple: #f2f2ff;
+  --color-bubble-red: #fdeee9;
+
   /* Poppins: one family per weight (no fallback list on React Native) */
   --font-poppins: "Poppins-Regular";
   --font-poppins-medium: "Poppins-Medium";
   --font-poppins-semibold: "Poppins-SemiBold";
   --font-poppins-bold: "Poppins-Bold";
+  --font-poppins-extrabold: "Poppins-ExtraBold";
+  --font-poppins-black: "Poppins-Black";
 }

@@ -22,6 +22,11 @@ export const colors = {
   border: "#E5E7EB",
   surface: "#F6F7FB",
   background: "#FFFFFF",
+
+  // Speech bubble tints
+  bubbleBlue: "#EAF3FF",
+  bubblePurple: "#F2F2FF",
+  bubbleRed: "#FDEEE9",
 } as const;
 
 export type ColorName = keyof typeof colors;
