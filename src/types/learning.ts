@@ -76,6 +76,7 @@ export type Lesson = {
   order: number; // Position inside the unit, starting at 1
   title: string;
   description: string;
+  image: string; // Thumbnail on the selected lesson card (see constants/images.ts)
   goal: string; // What the learner can do after finishing
   xpReward: number;
   estimatedMinutes: number;

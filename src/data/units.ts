@@ -15,8 +15,8 @@ export const units: Unit[] = [
     languageId: "spanish",
     order: 2,
     level: "A1",
-    title: "Food & Drinks",
-    description: "Order something to eat and drink.",
+    title: "Out and About",
+    description: "Order, travel, shop and talk about your life.",
   },
 
   // French
@@ -37,6 +37,33 @@ export const units: Unit[] = [
     level: "A1",
     title: "Basics",
     description: "Greet people and introduce yourself politely.",
+  },
+  // Korean
+  {
+    id: "ko-unit-1",
+    languageId: "korean",
+    order: 1,
+    level: "A1",
+    title: "Everyday Basics",
+    description: "Greet people, order, travel and shop.",
+  },
+  // German
+  {
+    id: "de-unit-1",
+    languageId: "german",
+    order: 1,
+    level: "A1",
+    title: "Everyday Basics",
+    description: "Greet people, order, travel and shop.",
+  },
+  // Chinese
+  {
+    id: "zh-unit-1",
+    languageId: "chinese",
+    order: 1,
+    level: "A1",
+    title: "Everyday Basics",
+    description: "Greet people, order, travel and shop.",
   },
 ];
 

@@ -39,7 +39,7 @@ export default function LanguageSelection() {
     if (router.canGoBack()) {
       router.back();
     } else if (savedLanguage) {
-      router.replace("/(tabs)/index");
+      router.replace("/");
     }
   };
 
@@ -53,7 +53,7 @@ export default function LanguageSelection() {
     if (router.canGoBack()) {
       router.back();
     } else {
-      router.replace("/(tabs)/index");
+      router.replace("/");
     }
   };
 
