@@ -18,7 +18,7 @@ if (!publishableKey) {
   throw new Error("Add EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY to the .env file");
 }
 
-// Signed in users only see the home route. Everyone else sees onboarding and the auth screens.
+// Signed in users only see the home and app routes. Everyone else sees onboarding and the auth screens.
 // Expo Router moves the user automatically when the sign in state changes.
 function RootStack() {
   const { isLoaded, isSignedIn } = useAuth();
@@ -38,6 +38,7 @@ function RootStack() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!!isSignedIn}>
         <Stack.Screen name="index" />
+        <Stack.Screen name="language" />
       </Stack.Protected>
       <Stack.Protected guard={!isSignedIn}>
         <Stack.Screen name="onboarding" />

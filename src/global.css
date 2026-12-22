@@ -81,3 +81,32 @@
 @utility field__label {
   @apply font-poppins text-[12px] text-text-secondary;
 }
+
+/* Search input on the language screen (the TextInput itself is styled with a StyleSheet) */
+@utility search-bar {
+  @apply h-[48px] flex-row items-center rounded-full border border-border bg-surface px-[18px];
+}
+
+/*
+  Language row (BEM: block `language-card`, modifier `--selected`, elements `__flag`, `__name`, `__native-name`).
+  The `--selected` modifier must stay below the base class so its colors win.
+*/
+@utility language-card {
+  @apply h-[80px] flex-row items-center rounded-[20px] border border-border bg-background px-4 shadow-sm;
+}
+
+@utility language-card--selected {
+  @apply border-lingua-purple bg-bubble-purple;
+}
+
+@utility language-card__flag {
+  @apply h-[46px] w-[46px] items-center justify-center rounded-full border border-border bg-background;
+}
+
+@utility language-card__name {
+  @apply font-poppins-medium text-[17px] leading-[24px] text-text-primary;
+}
+
+@utility language-card__native-name {
+  @apply font-poppins text-[14px] leading-[20px] text-text-secondary;
+}
