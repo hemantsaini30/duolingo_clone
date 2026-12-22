@@ -56,6 +56,15 @@
   @apply font-poppins-semibold text-[18px] text-background;
 }
 
+/* White outlined button for secondary actions */
+@utility button--secondary {
+  @apply h-[54px] flex-row items-center justify-center rounded-[18px] border border-border bg-background;
+}
+
+@utility button__label--secondary {
+  @apply font-poppins-medium text-[15px] text-text-primary;
+}
+
 /* Smaller gradient button used on the auth screens */
 @utility button--auth {
   @apply h-[58px] flex-row items-center justify-center rounded-[16px] bg-linear-to-r from-lingua-deep-purple to-[#7459F3];
@@ -80,6 +89,22 @@
 
 @utility field__label {
   @apply font-poppins text-[12px] text-text-secondary;
+}
+
+/*
+  Bottom tab bar (BEM: block `tab-bar`, elements `__item`, `__label`).
+  The sliding circle is an Animated.View styled with a StyleSheet in the component.
+*/
+@utility tab-bar {
+  @apply h-[72px] rounded-[28px] border border-border bg-background;
+}
+
+@utility tab-bar__item {
+  @apply flex-1 items-center justify-center;
+}
+
+@utility tab-bar__label {
+  @apply mt-1 font-poppins-medium text-[11px] text-text-secondary;
 }
 
 /* Search input on the language screen (the TextInput itself is styled with a StyleSheet) */
