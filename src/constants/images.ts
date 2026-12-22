@@ -7,6 +7,11 @@ import iconEye from "@/assets/images/icon-eye.svg";
 import iconEyeOff from "@/assets/images/icon-eye-off.svg";
 import iconFacebook from "@/assets/images/icon-facebook.svg";
 import iconGoogle from "@/assets/images/icon-google.svg";
+import iconTabAiTeacher from "@/assets/images/icon-tab-ai-teacher.svg";
+import iconTabChat from "@/assets/images/icon-tab-chat.svg";
+import iconTabHome from "@/assets/images/icon-tab-home.svg";
+import iconTabLearn from "@/assets/images/icon-tab-learn.svg";
+import iconTabProfile from "@/assets/images/icon-tab-profile.svg";
 
 export const images = {
   earth,
@@ -18,4 +23,9 @@ export const images = {
   iconEyeOff,
   iconFacebook,
   iconGoogle,
+  iconTabAiTeacher,
+  iconTabChat,
+  iconTabHome,
+  iconTabLearn,
+  iconTabProfile,
 };

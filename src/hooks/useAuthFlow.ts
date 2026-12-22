@@ -1,6 +1,6 @@
 import { isClerkAPIResponseError, useSSO, useSignIn, useSignUp } from "@clerk/expo";
 import * as AuthSession from "expo-auth-session";
-import { router } from "expo-router";
+import { router, type Href } from "expo-router";
 import { useState } from "react";
 import { Alert } from "react-native";
 
@@ -106,7 +106,7 @@ export function useAuthFlow(mode: AuthMode) {
 
       if (createdSessionId && setActive) {
         await setActive({ session: createdSessionId });
-        router.replace("/");
+        router.replace("/(tabs)/index");
       } else if (ssoSignUp?.missingFields?.length) {
         // The provider signed the user in, but Clerk still wants more info (for example a required password)
         Alert.alert(
@@ -134,5 +134,5 @@ export function useAuthFlow(mode: AuthMode) {
 
 // Called by Clerk right before the new session becomes active
 function goHome({ decorateUrl }: { decorateUrl: (url: string) => string }) {
-  router.replace(decorateUrl("/") as "/");
+  router.replace(decorateUrl("/") as Href);
 }

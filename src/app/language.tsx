@@ -13,12 +13,16 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { images } from "@/constants/images";
 import { languages } from "@/data/languages";
+import { useLanguageStore } from "@/store/languageStore";
 import { colors, fontFamily } from "@/theme";
 import type { LanguageId } from "@/types/learning";
 
 export default function LanguageSelection() {
-  // Temporary local state. A later feature moves the selected language into a Zustand store.
-  const [selectedId, setSelectedId] = useState<LanguageId>(languages[0].id);
+  const savedLanguage = useLanguageStore((state) => state.selectedLanguage);
+  const setSelectedLanguage = useLanguageStore((state) => state.setSelectedLanguage);
+
+  // The highlighted card is local until the user presses Confirm, then it is saved in the store
+  const [selectedId, setSelectedId] = useState<LanguageId>(savedLanguage ?? languages[0].id);
   const [search, setSearch] = useState("");
 
   const query = search.trim().toLowerCase();
@@ -28,12 +32,23 @@ export default function LanguageSelection() {
       language.nativeName.toLowerCase().includes(query),
   );
 
-  // After a reload there may be no screen to go back to, so fall back to home
+  // After a reload there may be no screen to go back to, so fall back to home.
+  // Home is only available once a language is saved, so first time users stay on this screen.
   const goBack = () => {
     if (router.canGoBack()) {
       router.back();
+    } else if (savedLanguage) {
+      router.replace("/(tabs)/index");
+    }
+  };
+
+  const confirmLanguage = () => {
+    setSelectedLanguage(selectedId);
+
+    if (router.canGoBack()) {
+      router.back();
     } else {
-      router.replace("/");
+      router.replace("/(tabs)/index");
     }
   };
 
@@ -130,7 +145,7 @@ export default function LanguageSelection() {
           {/* Confirm */}
           <TouchableOpacity
             activeOpacity={0.85}
-            onPress={goBack}
+            onPress={confirmLanguage}
             className="button--primary my-4"
           >
             <Text className="button__label">Confirm</Text>
