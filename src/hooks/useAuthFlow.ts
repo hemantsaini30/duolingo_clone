@@ -4,6 +4,8 @@ import { router, type Href } from "expo-router";
 import { useState } from "react";
 import { Alert } from "react-native";
 
+import { posthog } from "@/lib/posthog";
+
 export type AuthMode = "sign-in" | "sign-up";
 export type SocialStrategy = "oauth_google" | "oauth_facebook" | "oauth_apple";
 
@@ -23,6 +25,7 @@ function showError(error: unknown) {
 // Shows the error and returns false, so a step can end with `return fail(error)`
 function fail(error: unknown) {
   showError(error);
+  posthog?.captureException(error);
   return false;
 }
 
@@ -77,6 +80,7 @@ export function useAuthFlow(mode: AuthMode) {
         }
         const { error: finalizeError } = await signUp.finalize({ navigate: goHome });
         if (finalizeError) return fail(finalizeError);
+        posthog?.capture("user_signed_up", { auth_method: "email_code" });
       } else {
         const { error } = await signIn.emailCode.verifyCode({ code });
         if (error) return fail(error);
@@ -87,6 +91,7 @@ export function useAuthFlow(mode: AuthMode) {
         }
         const { error: finalizeError } = await signIn.finalize({ navigate: goHome });
         if (finalizeError) return fail(finalizeError);
+        posthog?.capture("user_signed_in", { auth_method: "email_code" });
       }
       return true;
     } finally {
@@ -106,6 +111,7 @@ export function useAuthFlow(mode: AuthMode) {
 
       if (createdSessionId && setActive) {
         await setActive({ session: createdSessionId });
+        posthog?.capture("user_signed_in", { auth_method: strategy });
         router.replace("/(tabs)/index");
       } else if (ssoSignUp?.missingFields?.length) {
         // The provider signed the user in, but Clerk still wants more info (for example a required password)
@@ -123,6 +129,7 @@ export function useAuthFlow(mode: AuthMode) {
       // Otherwise the user closed the browser, so there is nothing to show
     } catch (error) {
       console.warn("Social sign in failed", error);
+      posthog?.captureException(error, { auth_method: strategy });
       showError(error);
     } finally {
       setLoading(false);
