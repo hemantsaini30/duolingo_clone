@@ -8,6 +8,8 @@ export const fontFamily = {
   medium: "Poppins-Medium",
   semibold: "Poppins-SemiBold",
   bold: "Poppins-Bold",
+  extrabold: "Poppins-ExtraBold",
+  black: "Poppins-Black",
 } as const;
 
 // Font files loaded at app start with `useFonts` (see src/app/_layout.tsx)
@@ -16,6 +18,8 @@ export const fontFiles = {
   [fontFamily.medium]: require("@/assets/fonts/Poppins-Medium.ttf"),
   [fontFamily.semibold]: require("@/assets/fonts/Poppins-SemiBold.ttf"),
   [fontFamily.bold]: require("@/assets/fonts/Poppins-Bold.ttf"),
+  [fontFamily.extrabold]: require("@/assets/fonts/Poppins-ExtraBold.ttf"),
+  [fontFamily.black]: require("@/assets/fonts/Poppins-Black.ttf"),
 };
 
 export type TypeStyle = {

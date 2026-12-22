@@ -43,3 +43,15 @@
 @utility type--caption {
   @apply font-poppins text-[11px] leading-[1.4];
 }
+
+/*
+  Button utilities (BEM: block `button`, modifier `--primary`, element `__label`).
+  <TouchableOpacity className="button--primary"><Text className="button__label">...</Text></TouchableOpacity>
+*/
+@utility button--primary {
+  @apply h-[72px] flex-row items-center justify-center rounded-[20px] bg-lingua-deep-purple;
+}
+
+@utility button__label {
+  @apply font-poppins-semibold text-[18px] text-background;
+}
