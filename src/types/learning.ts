@@ -8,6 +8,7 @@ export type Language = {
   name: string; // English name, e.g. "Spanish"
   nativeName: string; // Name in the language itself, e.g. "Español"
   flag: string; // Flag emoji
+  greeting: string; // Used in the home header, e.g. "Hola"
   speechCode: string; // BCP-47 code, used later for audio / speech features
   description: string;
 };
@@ -16,6 +17,7 @@ export type Unit = {
   id: string;
   languageId: LanguageId;
   order: number; // Position inside the language path, starting at 1
+  level: string; // CEFR level, e.g. "A1"
   title: string;
   description: string;
 };

@@ -1,5 +1,7 @@
 import type { Lesson, LanguageId } from "@/types/learning";
 
+import { getUnitsByLanguage } from "./units";
+
 // Small beginner sample dataset. Add a new object to this array to add a lesson.
 // `teacherPrompt` is used later by the audio-based AI teacher (Vision Agent).
 export const lessons: Lesson[] = [
@@ -402,4 +404,12 @@ export function getLessonsByLanguage(languageId: LanguageId) {
 
 export function getLessonById(id: string) {
   return lessons.find((lesson) => lesson.id === id);
+}
+
+// The first lesson (in unit order, then lesson order) that is not completed yet.
+// When everything is completed, the first lesson is returned so the learner can review it.
+export function getCurrentLesson(languageId: LanguageId, completedLessonIds: string[]) {
+  const orderedLessons = getUnitsByLanguage(languageId).flatMap((unit) => getLessonsByUnit(unit.id));
+
+  return orderedLessons.find((lesson) => !completedLessonIds.includes(lesson.id)) ?? orderedLessons[0];
 }
