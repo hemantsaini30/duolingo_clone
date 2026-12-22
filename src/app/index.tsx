@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import { Link } from "expo-router";
+import { useAuth } from "@clerk/expo";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -73,14 +73,14 @@ function SwatchGroup({ title, swatches }: { title: string; swatches: Swatch[] })
 }
 
 export default function Index() {
+  const { signOut } = useAuth();
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Link href="/onboarding" asChild>
-          <TouchableOpacity activeOpacity={0.85} className="button--primary mb-5">
-            <Text className="button__label">Open onboarding</Text>
-          </TouchableOpacity>
-        </Link>
+        <TouchableOpacity activeOpacity={0.85} onPress={() => signOut()} className="button--primary mb-5">
+          <Text className="button__label">Sign out</Text>
+        </TouchableOpacity>
 
         <Card title="Brand">
           <View className="flex-row items-center justify-center">
