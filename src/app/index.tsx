@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
 import { useAuth } from "@clerk/expo";
+import { Link } from "expo-router";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -78,6 +79,11 @@ export default function Index() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
+        <Link href="/language" asChild>
+          <TouchableOpacity activeOpacity={0.85} className="button--primary mb-3">
+            <Text className="button__label">Choose a language</Text>
+          </TouchableOpacity>
+        </Link>
         <TouchableOpacity activeOpacity={0.85} onPress={() => signOut()} className="button--primary mb-5">
           <Text className="button__label">Sign out</Text>
         </TouchableOpacity>
