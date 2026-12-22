@@ -1,7 +1,19 @@
+import mascotAuth from "@/assets/images/mascot-auth.png";
 import mascotLogo from "@/assets/images/moscot-logo.png";
 import mascotWelcome from "@/assets/images/mascot-welcome.png";
+import iconApple from "@/assets/images/icon-apple.svg";
+import iconEye from "@/assets/images/icon-eye.svg";
+import iconEyeOff from "@/assets/images/icon-eye-off.svg";
+import iconFacebook from "@/assets/images/icon-facebook.svg";
+import iconGoogle from "@/assets/images/icon-google.svg";
 
 export const images = {
+  mascotAuth,
   mascotLogo,
   mascotWelcome,
+  iconApple,
+  iconEye,
+  iconEyeOff,
+  iconFacebook,
+  iconGoogle,
 };
