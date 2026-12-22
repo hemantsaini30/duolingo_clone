@@ -13,6 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { images } from "@/constants/images";
 import { languages } from "@/data/languages";
+import { posthog } from "@/lib/posthog";
 import { useLanguageStore } from "@/store/languageStore";
 import { colors, fontFamily } from "@/theme";
 import type { LanguageId } from "@/types/learning";
@@ -44,6 +45,10 @@ export default function LanguageSelection() {
 
   const confirmLanguage = () => {
     setSelectedLanguage(selectedId);
+    posthog?.capture("language_selected", {
+      language: selectedId,
+      previous_language: savedLanguage,
+    });
 
     if (router.canGoBack()) {
       router.back();
