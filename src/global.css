@@ -135,3 +135,65 @@
 @utility language-card__native-name {
   @apply font-poppins text-[14px] leading-[20px] text-text-secondary;
 }
+
+/*
+  Home screen cards (BEM: block `home-card`, modifiers `--goal`, `--next-up`).
+  The `continue` card uses a gradient, so it has its own block.
+*/
+@utility home-card {
+  @apply overflow-visible rounded-[24px];
+}
+
+@utility home-card--goal {
+  @apply h-[116px] justify-center bg-[#FFF4E8] px-5;
+}
+
+@utility home-card--next-up {
+  @apply h-[105px] justify-center bg-[#F1F7E5] px-[18px];
+}
+
+@utility continue-card {
+  @apply h-[160px] justify-center overflow-hidden rounded-[24px] bg-linear-to-r from-lingua-deep-purple to-[#7459F3] px-5;
+}
+
+/* White button on top of the purple continue card */
+@utility continue-card__button {
+  @apply mt-4 h-[40px] self-start justify-center rounded-[14px] bg-background px-6;
+}
+
+@utility continue-card__button-label {
+  @apply font-poppins-semibold text-[16px] text-lingua-deep-purple;
+}
+
+/*
+  Row inside "Today's plan" (BEM: block `plan-item`, elements `__icon`, `__title`, `__subtitle`, `__check`).
+  `__check--done` must stay below `__check` so its colors win.
+*/
+@utility plan-item {
+  @apply h-[40px] flex-row items-center;
+}
+
+@utility plan-item__icon {
+  @apply h-[40px] w-[40px] items-center justify-center rounded-[12px];
+}
+
+@utility plan-item__title {
+  @apply font-poppins-semibold text-[16px] leading-[22px] text-text-primary;
+}
+
+@utility plan-item__subtitle {
+  @apply font-poppins text-[14px] leading-[18px] text-text-secondary;
+}
+
+@utility plan-item__check {
+  @apply h-[26px] w-[26px] items-center justify-center rounded-full border-2 border-[#9A9DB5];
+}
+
+@utility plan-item__check--done {
+  @apply border-lingua-deep-purple bg-lingua-deep-purple;
+}
+
+/* Round language flag button in the home header (BEM: block `home-header`, element `__flag`) */
+@utility home-header__flag {
+  @apply h-[36px] w-[36px] items-center justify-center rounded-full border border-border bg-background;
+}
