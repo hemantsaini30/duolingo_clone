@@ -1,4 +1,5 @@
 import { Image } from "expo-image";
+import { Link } from "expo-router";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -65,10 +66,12 @@ export default function Onboarding() {
         </View>
 
         {/* Call to action */}
-        <TouchableOpacity activeOpacity={0.85} className="button--primary mt-4 px-6">
-          <Text className="button__label">Get Started</Text>
-          <View className="absolute right-6 h-3 w-3 rotate-[-45deg] border-b-2 border-r-2 border-background" />
-        </TouchableOpacity>
+        <Link href="/sign-up" asChild>
+          <TouchableOpacity activeOpacity={0.85} className="button--primary mt-4 px-6">
+            <Text className="button__label">Get Started</Text>
+            <View className="absolute right-6 h-3 w-3 rotate-[-45deg] border-b-2 border-r-2 border-background" />
+          </TouchableOpacity>
+        </Link>
       </View>
     </SafeAreaView>
   );

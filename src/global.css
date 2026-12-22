@@ -55,3 +55,29 @@
 @utility button__label {
   @apply font-poppins-semibold text-[18px] text-background;
 }
+
+/* Smaller gradient button used on the auth screens */
+@utility button--auth {
+  @apply h-[58px] flex-row items-center justify-center rounded-[16px] bg-linear-to-r from-lingua-deep-purple to-[#7459F3];
+}
+
+/* White outlined button for "Continue with ..." (icon on the left, label next to it) */
+@utility button--social {
+  @apply h-[54px] flex-row items-center rounded-[18px] border border-border bg-background pl-[45px];
+}
+
+@utility button__label--social {
+  @apply ml-[25px] font-poppins-medium text-[15px] text-text-primary;
+}
+
+/*
+  Auth form field (BEM: block `field`, elements `__label`).
+  The TextInput itself is styled with a StyleSheet in the component.
+*/
+@utility field {
+  @apply h-[76px] justify-center rounded-[20px] border border-border bg-background px-[18px];
+}
+
+@utility field__label {
+  @apply font-poppins text-[12px] text-text-secondary;
+}

@@ -5,6 +5,12 @@ declare module "*.png" {
   export default source;
 }
 
+// expo-image can render SVG files on native, so they are imported the same way as PNGs
+declare module "*.svg" {
+  const source: number;
+  export default source;
+}
+
 declare module "*.jpg" {
   const source: number;
   export default source;
