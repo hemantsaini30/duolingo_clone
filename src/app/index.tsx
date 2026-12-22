@@ -1,98 +1,121 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image } from "expo-image";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { images } from "@/constants/images";
+import { colors, typeScale, type TypeStyleName } from "@/theme";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+// Class names are written out in full so NativeWind can find them
+const primaryColors = [
+  { name: "Lingua Purple", hex: colors.linguaPurple, className: "bg-lingua-purple" },
+  { name: "Lingua Deep Purple", hex: colors.linguaDeepPurple, className: "bg-lingua-deep-purple" },
+  { name: "Lingua Blue", hex: colors.linguaBlue, className: "bg-lingua-blue" },
+  { name: "Lingua Green", hex: colors.linguaGreen, className: "bg-lingua-green" },
+];
+
+const semanticColors = [
+  { name: "Success", hex: colors.success, className: "bg-success" },
+  { name: "Warning", hex: colors.warning, className: "bg-warning" },
+  { name: "Streak", hex: colors.streak, className: "bg-streak" },
+  { name: "Error", hex: colors.error, className: "bg-error" },
+  { name: "Info", hex: colors.info, className: "bg-info" },
+];
+
+const neutralColors = [
+  { name: "Text / Primary", hex: colors.textPrimary, className: "bg-text-primary" },
+  { name: "Text / Secondary", hex: colors.textSecondary, className: "bg-text-secondary" },
+  { name: "Border", hex: colors.border, className: "bg-border" },
+  { name: "Surface", hex: colors.surface, className: "bg-surface" },
+  { name: "Background", hex: colors.background, className: "bg-background border border-border" },
+];
+
+const typeClassNames: Record<TypeStyleName, string> = {
+  h1: "type--h1",
+  h2: "type--h2",
+  h3: "type--h3",
+  h4: "type--h4",
+  bodyLg: "type--body-lg",
+  bodyMd: "type--body-md",
+  bodySm: "type--body-sm",
+  caption: "type--caption",
+};
+
+const weightLabels = { regular: "Regular", medium: "Medium", semibold: "SemiBold", bold: "Bold" };
+
+type Swatch = { name: string; hex: string; className: string };
+
+function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <View className="mb-5 rounded-3xl bg-background p-5 shadow-lg">
+      <Text className="type--h4 uppercase text-lingua-deep-purple">{title}</Text>
+      <View className="mb-4 mt-2 h-px bg-border" />
+      {children}
+    </View>
   );
 }
 
-export default function HomeScreen() {
+function SwatchGroup({ title, swatches }: { title: string; swatches: Swatch[] }) {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <View className="mb-4">
+      <Text className="type--caption mb-3 uppercase text-text-secondary">{title}</Text>
+      <View className="flex-row flex-wrap gap-x-4 gap-y-4">
+        {swatches.map((swatch) => (
+          <View key={swatch.name} className="w-[30%]">
+            <View className={`mb-2 h-14 rounded-xl ${swatch.className}`} />
+            <Text className="type--caption uppercase text-text-secondary">{swatch.name}</Text>
+            <Text className="type--caption text-text-secondary">{swatch.hex.toUpperCase()}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+export default function Index() {
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Card title="Brand">
+          <View className="flex-row items-center justify-center">
+            <Image source={images.mascotLogo} style={styles.logo} contentFit="contain" />
+            <Text className="font-poppins-bold text-[56px] leading-[64px] text-text-primary">lingua</Text>
+          </View>
+        </Card>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <Card title="Colors">
+          <SwatchGroup title="Primary" swatches={primaryColors} />
+          <SwatchGroup title="Semantic" swatches={semanticColors} />
+          <SwatchGroup title="Neutrals" swatches={neutralColors} />
+        </Card>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <Card title="Typography">
+          <Text className="type--body-md uppercase text-text-secondary">Font family</Text>
+          <Text className="font-poppins-semibold text-[44px] leading-[56px] text-text-primary">Poppins</Text>
+          <Text className="type--body-md mb-4 text-text-secondary">
+            Poppins is a modern, geometric sans-serif typeface that provides excellent readability and a friendly
+            personality.
+          </Text>
+
+          {(Object.keys(typeScale) as TypeStyleName[]).map((key) => {
+            const style = typeScale[key];
+            return (
+              <View key={key} className="flex-row items-center border-t border-border py-3">
+                <Text className={`w-[104px] text-text-primary ${typeClassNames[key]}`}>{style.label}</Text>
+                <Text className="type--caption flex-1 text-text-secondary">{style.usage}</Text>
+                <Text className="type--caption text-right text-text-secondary">
+                  {style.fontSize}px · {weightLabels[style.weight]} · {style.lineHeight}
+                </Text>
+              </View>
+            );
+          })}
+        </Card>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  safeArea: { flex: 1, backgroundColor: colors.surface },
+  content: { padding: 20 },
+  logo: { width: 110, height: 110 },
 });
