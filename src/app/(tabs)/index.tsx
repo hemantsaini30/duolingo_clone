@@ -16,11 +16,14 @@ import { colors } from "@/theme";
 export default function Index() {
   const { user } = useUser();
   const selectedLanguageId = useLanguageStore((state) => state.selectedLanguage);
-  const { xpToday, dailyGoal, streak, completedLessonIds, completedPlanItems } = useProgressStore();
+  const { xpToday, dailyGoal, streak, completedLessonIds, completedPlanItems, activeLessonId } =
+    useProgressStore();
 
   // The root layout only shows this screen when a language is selected
   const language = selectedLanguageId ? getLanguageById(selectedLanguageId) : undefined;
-  const lesson = selectedLanguageId ? getCurrentLesson(selectedLanguageId, completedLessonIds) : undefined;
+  const lesson = selectedLanguageId
+    ? getCurrentLesson(selectedLanguageId, completedLessonIds, activeLessonId)
+    : undefined;
   const unit = lesson ? getUnitById(lesson.unitId) : undefined;
 
   if (!language || !lesson || !unit) {

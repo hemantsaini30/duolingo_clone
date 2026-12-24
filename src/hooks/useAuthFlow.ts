@@ -112,7 +112,7 @@ export function useAuthFlow(mode: AuthMode) {
       if (createdSessionId && setActive) {
         await setActive({ session: createdSessionId });
         posthog?.capture("user_signed_in", { auth_method: strategy });
-        router.replace("/(tabs)/index");
+        router.replace("/");
       } else if (ssoSignUp?.missingFields?.length) {
         // The provider signed the user in, but Clerk still wants more info (for example a required password)
         Alert.alert(

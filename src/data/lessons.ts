@@ -1,5 +1,12 @@
+import { images } from "@/constants/images";
 import type { Lesson, LanguageId } from "@/types/learning";
 
+import { chineseLessons } from "./chineseLessons";
+import { frenchLessons } from "./frenchLessons";
+import { germanLessons } from "./germanLessons";
+import { japaneseLessons } from "./japaneseLessons";
+import { koreanLessons } from "./koreanLessons";
+import { spanishLessons } from "./spanishLessons";
 import { getUnitsByLanguage } from "./units";
 
 // Small beginner sample dataset. Add a new object to this array to add a lesson.
@@ -13,6 +20,7 @@ export const lessons: Lesson[] = [
     order: 1,
     title: "Greetings",
     description: "Say hello, goodbye and thank you.",
+    image: images.lessonGreetings,
     goal: "Greet someone and be polite in Spanish.",
     xpReward: 10,
     estimatedMinutes: 5,
@@ -64,6 +72,7 @@ export const lessons: Lesson[] = [
     order: 2,
     title: "Introductions",
     description: "Tell people your name.",
+    image: images.lessonIntroductions,
     goal: "Introduce yourself in Spanish.",
     xpReward: 10,
     estimatedMinutes: 6,
@@ -114,6 +123,7 @@ export const lessons: Lesson[] = [
     order: 1,
     title: "At the Café",
     description: "Order food and drinks.",
+    image: images.lessonCafe,
     goal: "Order a drink and ask for the check in Spanish.",
     xpReward: 15,
     estimatedMinutes: 7,
@@ -171,6 +181,7 @@ export const lessons: Lesson[] = [
     order: 1,
     title: "Greetings",
     description: "Say hello, goodbye and thank you.",
+    image: images.lessonGreetings,
     goal: "Greet someone and be polite in French.",
     xpReward: 10,
     estimatedMinutes: 5,
@@ -221,6 +232,7 @@ export const lessons: Lesson[] = [
     order: 2,
     title: "Introductions",
     description: "Tell people your name.",
+    image: images.lessonIntroductions,
     goal: "Introduce yourself in French.",
     xpReward: 10,
     estimatedMinutes: 6,
@@ -273,6 +285,7 @@ export const lessons: Lesson[] = [
     order: 1,
     title: "Greetings",
     description: "Say hello, goodbye and thank you.",
+    image: images.lessonGreetings,
     goal: "Greet someone and say thank you in Japanese.",
     xpReward: 10,
     estimatedMinutes: 5,
@@ -335,6 +348,7 @@ export const lessons: Lesson[] = [
     order: 2,
     title: "Introductions",
     description: "Tell people your name.",
+    image: images.lessonIntroductions,
     goal: "Introduce yourself politely in Japanese.",
     xpReward: 10,
     estimatedMinutes: 6,
@@ -390,6 +404,14 @@ export const lessons: Lesson[] = [
         "Keep replies short, speak slowly, and praise every attempt.",
     },
   },
+
+  // More lessons live in one file per language
+  ...spanishLessons,
+  ...frenchLessons,
+  ...japaneseLessons,
+  ...koreanLessons,
+  ...germanLessons,
+  ...chineseLessons,
 ];
 
 export function getLessonsByUnit(unitId: string) {
@@ -406,10 +428,23 @@ export function getLessonById(id: string) {
   return lessons.find((lesson) => lesson.id === id);
 }
 
-// The first lesson (in unit order, then lesson order) that is not completed yet.
-// When everything is completed, the first lesson is returned so the learner can review it.
-export function getCurrentLesson(languageId: LanguageId, completedLessonIds: string[]) {
-  const orderedLessons = getUnitsByLanguage(languageId).flatMap((unit) => getLessonsByUnit(unit.id));
+// All lessons of a language in learning order: unit by unit, then lesson by lesson
+export function getOrderedLessons(languageId: LanguageId) {
+  return getUnitsByLanguage(languageId).flatMap((unit) => getLessonsByUnit(unit.id));
+}
 
-  return orderedLessons.find((lesson) => !completedLessonIds.includes(lesson.id)) ?? orderedLessons[0];
+// The lesson the learner opened last. Without one, it is the first lesson that is not completed yet,
+// and when everything is completed it is the first lesson, so the learner can review it.
+export function getCurrentLesson(
+  languageId: LanguageId,
+  completedLessonIds: string[],
+  activeLessonId?: string | null,
+) {
+  const orderedLessons = getOrderedLessons(languageId);
+
+  return (
+    orderedLessons.find((lesson) => lesson.id === activeLessonId) ??
+    orderedLessons.find((lesson) => !completedLessonIds.includes(lesson.id)) ??
+    orderedLessons[0]
+  );
 }
