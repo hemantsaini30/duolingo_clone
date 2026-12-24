@@ -328,6 +328,69 @@
       "skillPath": "plugins/expo/skills/expo-web-to-native/SKILL.md",
       "source": "expo/skills",
       "sourceType": "github"
+    },
+    "stream": {
+      "commit": "b80e6cbe21f356692f8ebfc9f27a5367ddd70699",
+      "computedHash": "4c5b26648a0b343c2d71a807671040779ba60dcc9194cdc7f7684f454e7209e7",
+      "skillPath": "skills/stream/SKILL.md",
+      "source": "GetStream/agent-skills",
+      "sourceType": "github"
+    },
+    "stream-agents": {
+      "commit": "b80e6cbe21f356692f8ebfc9f27a5367ddd70699",
+      "computedHash": "de19034f46f8e4db6f3a0ab5aad90a23469b21f021a9e812103f163ef6f7f88c",
+      "skillPath": "skills/stream-agents/SKILL.md",
+      "source": "GetStream/agent-skills",
+      "sourceType": "github"
+    },
+    "stream-builder": {
+      "commit": "b80e6cbe21f356692f8ebfc9f27a5367ddd70699",
+      "computedHash": "b7161a8a386b1946f460175b7a65dd89d23dfa6a23ed195ca42e0ca338c3407f",
+      "skillPath": "skills/stream-builder/SKILL.md",
+      "source": "GetStream/agent-skills",
+      "sourceType": "github"
+    },
+    "stream-chat": {
+      "commit": "b80e6cbe21f356692f8ebfc9f27a5367ddd70699",
+      "computedHash": "22ff752ef64ae9456f4e822ff6be468a8a83500d9ebd0396937286e53219a88d",
+      "skillPath": "skills/stream-chat/SKILL.md",
+      "source": "GetStream/agent-skills",
+      "sourceType": "github"
+    },
+    "stream-docs": {
+      "commit": "b80e6cbe21f356692f8ebfc9f27a5367ddd70699",
+      "computedHash": "a318b5eb0ab403c528e2cdddef8b3942aa0b0aa017702c2695a5141d25944071",
+      "skillPath": "skills/stream-docs/SKILL.md",
+      "source": "GetStream/agent-skills",
+      "sourceType": "github"
+    },
+    "stream-feeds": {
+      "commit": "b80e6cbe21f356692f8ebfc9f27a5367ddd70699",
+      "computedHash": "b06fd2f7097ef47d040681c3526634ed84dda462a8aaa3ecf42656285d5a3698",
+      "skillPath": "skills/stream-feeds/SKILL.md",
+      "source": "GetStream/agent-skills",
+      "sourceType": "github"
+    },
+    "stream-moderation": {
+      "commit": "b80e6cbe21f356692f8ebfc9f27a5367ddd70699",
+      "computedHash": "8ffa21396e081d441a9d7bf812bbd63524c4a2141c942eab5ae953a8b9189398",
+      "skillPath": "skills/stream-moderation/SKILL.md",
+      "source": "GetStream/agent-skills",
+      "sourceType": "github"
+    },
+    "stream-security-audit": {
+      "commit": "b80e6cbe21f356692f8ebfc9f27a5367ddd70699",
+      "computedHash": "76e0572af1cd908b2aecd24fda85031d4fdb8699a0430c6b29c56cd868bf4923",
+      "skillPath": "skills/stream-security-audit/SKILL.md",
+      "source": "GetStream/agent-skills",
+      "sourceType": "github"
+    },
+    "stream-video": {
+      "commit": "b80e6cbe21f356692f8ebfc9f27a5367ddd70699",
+      "computedHash": "704276114300fd9b29e674f8691ccdb45a9d10f45f03f0bddee211c631e8c2df",
+      "skillPath": "skills/stream-video/SKILL.md",
+      "source": "GetStream/agent-skills",
+      "sourceType": "github"
     }
   },
   "version": 2
