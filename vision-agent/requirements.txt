@@ -1,0 +1,6 @@
+vision-agents[getstream,gemini]==0.9.0
+python-dotenv
+# Newer versions bundle an OpenSSL whose large handshake aiortc cuts off,
+# so the teacher receives no audio and drops out of the call after 30 seconds
+cryptography>=44,<45
+pyopenssl==25.0.0

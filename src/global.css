@@ -247,7 +247,7 @@
 /*
   Audio lesson screen.
   Header button (BEM: block `lesson-header`, element `__button`).
-  Call control (BEM: block `call-control`, modifier `--end`, elements `__circle`, `__label`).
+  Talk button (BEM: block `talk-button`, elements `__circle`, `__label`).
   Feedback card (BEM: block `feedback`, elements `__column`, `__title`, `__value`).
   Lesson details (BEM: block `lesson-detail`, elements `__heading`, `__text`).
 */
@@ -255,20 +255,20 @@
   @apply h-[36px] w-[36px] items-center justify-center rounded-full border border-border bg-background;
 }
 
-@utility call-control {
-  @apply w-[76px] items-center;
+@utility lesson-header__button--end {
+  @apply border-[#EA4B46] bg-[#EA4B46];
 }
 
-@utility call-control__circle {
-  @apply h-[62px] w-[62px] items-center justify-center rounded-full bg-background;
+@utility talk-button {
+  @apply items-center px-6;
 }
 
-@utility call-control__circle--end {
-  @apply bg-[#EA4B46];
+@utility talk-button__circle {
+  @apply h-[88px] w-[88px] items-center justify-center rounded-full bg-background shadow-sm;
 }
 
-@utility call-control__label {
-  @apply mt-2 font-poppins text-[13px] leading-[18px] text-background;
+@utility talk-button__label {
+  @apply mt-2 font-poppins-medium text-[14px] leading-[20px] text-background;
 }
 
 @utility feedback {
@@ -297,4 +297,67 @@
 
 @utility lesson-detail__text {
   @apply mt-1 font-poppins text-[13px] leading-[20px] text-text-secondary;
+}
+
+/* Talk button colors. Must stay below `talk-button__circle` so they win. */
+@utility talk-button__circle--start {
+  @apply bg-[#4CB82F];
+}
+
+@utility talk-button__circle--active {
+  @apply border-4 border-background bg-lingua-deep-purple;
+}
+
+@utility talk-button__circle--waiting {
+  @apply opacity-50;
+}
+
+/* User and call state on the teacher area (BEM: block `call-status`, elements `__name`, `__text`, `__agent`, `__error`) */
+@utility call-status {
+  @apply absolute left-[14px] top-[14px] w-[190px] rounded-[16px] bg-background p-2 shadow-sm;
+}
+
+@utility call-status__name {
+  @apply font-poppins-semibold text-[13px] leading-[18px] text-text-primary;
+}
+
+@utility call-status__text {
+  @apply ml-1.5 font-poppins text-[12px] leading-[16px] text-text-secondary;
+}
+
+@utility call-status__agent {
+  @apply mt-1.5 flex-row items-center border-t border-border pt-1.5;
+}
+
+@utility call-status__error {
+  @apply mt-1.5 font-poppins text-[12px] leading-[16px] text-[#EA4B46];
+}
+
+/*
+  Live captions on the teacher area (BEM: block `caption-bubble`, element `__text`, modifiers `--teacher`, `--learner`).
+  Tailwind decides the order of these rules in the CSS, not this file, so a modifier never overrides the block:
+  each property is set in one of the two only.
+*/
+@utility caption-bubble {
+  @apply rounded-[16px] shadow-sm;
+}
+
+@utility caption-bubble--teacher {
+  @apply bg-background py-3 pl-[18px] pr-4;
+}
+
+@utility caption-bubble--learner {
+  @apply max-w-[80%] self-end bg-lingua-deep-purple px-4 py-2;
+}
+
+@utility caption-bubble__text {
+  @apply font-poppins;
+}
+
+@utility caption-bubble__text--teacher {
+  @apply text-[16px] leading-[26px] text-text-primary;
+}
+
+@utility caption-bubble__text--learner {
+  @apply text-[14px] leading-[22px] text-background;
 }
