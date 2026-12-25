@@ -55,14 +55,12 @@ export const lessons: Lesson[] = [
       },
     ],
     teacherPrompt: {
-      openingLine: "¡Hola! Today we will learn how to say hello in Spanish.",
+      openingLine: "¡Hola, that's \"hello\"! Ready to greet people in Spanish with me?",
       instructions:
-        "You are a friendly Spanish teacher for a complete beginner who speaks English. " +
-        "Teach these words one at a time: Hola, Adiós, Gracias, Por favor. " +
-        "Then practice the phrases 'Buenos días' and '¿Cómo estás?'. " +
-        "Say each word slowly, ask the learner to repeat it, and give short encouraging feedback. " +
-        "Gently correct pronunciation mistakes. Keep every reply under two sentences, mostly in English. " +
-        "End the lesson by asking the learner to greet you in Spanish.",
+        "Picture the two of you meeting a friendly neighbor in the morning. " +
+        "First get the learner to say Hola, then teach Gracias, Por favor and Adiós, then build up to 'Buenos días' and '¿Cómo estás?'. " +
+        "Share handy tips as they come up, like the h in Hola being silent. " +
+        "Finish by inviting the learner to greet you in Spanish, as if you've just bumped into each other.",
     },
   },
   {
@@ -107,13 +105,13 @@ export const lessons: Lesson[] = [
       },
     ],
     teacherPrompt: {
-      openingLine: "¡Hola de nuevo! Let's learn how to introduce yourself.",
+      openingLine: "Hey, great to see you! Ready to introduce yourself in Spanish?",
       instructions:
-        "You are a friendly Spanish teacher for a beginner who speaks English. " +
-        "Teach the words Yo, Tú, Nombre and Mucho gusto. " +
-        "Then teach the phrase 'Me llamo ...' and ask the learner to say it with their own name. " +
-        "Reply with 'Mucho gusto' and ask 'Y tú, ¿cómo te llamas?' to start a tiny conversation. " +
-        "Keep replies short, speak slowly, and praise every attempt.",
+        "Picture meeting someone new at a friend's party. " +
+        "Warm up with Yo, Tú and Nombre, then teach Mucho gusto. " +
+        "Next, teach 'Me llamo ...' using Ana as the example, and ask the learner to say it with their own name. " +
+        "Use the name they give you from then on. " +
+        "Finish with a tiny chat: ask '¿Cómo te llamas?' (What's your name?) and answer with 'Mucho gusto'.",
     },
   },
   {
@@ -164,12 +162,13 @@ export const lessons: Lesson[] = [
       },
     ],
     teacherPrompt: {
-      openingLine: "¡Bienvenido! Imagine we are at a Spanish café.",
+      openingLine: "Welcome to our little café! Ready to order your first drink in Spanish?",
       instructions:
-        "You are a Spanish teacher playing a friendly waiter at a café. The learner is a beginner who speaks English. " +
-        "Teach the words Agua, Pan, Café and Manzana first. " +
-        "Then role-play: ask '¿Qué quieres?' and help the learner answer with 'Quiero un café, por favor.' " +
-        "At the end teach 'La cuenta, por favor.' Keep every reply short, repeat words slowly and explain in English when the learner is stuck.",
+        "Play a cheerful waiter at a Spanish café, stepping out of the role briefly in English to help. " +
+        "Introduce Café, Agua, Pan and Manzana like items on your menu. " +
+        "Then ask '¿Qué quieres?' (What would you like?) and help the learner answer 'Quiero un café, por favor.' " +
+        "If that's too much at once, build it up in small chunks. " +
+        "Finish with the learner asking for the check: 'La cuenta, por favor.'",
     },
   },
 
@@ -216,13 +215,12 @@ export const lessons: Lesson[] = [
       },
     ],
     teacherPrompt: {
-      openingLine: "Bonjour ! Today we will learn how to say hello in French.",
+      openingLine: "Bonjour, that's \"hello\"! Ready to greet people in French with me?",
       instructions:
-        "You are a friendly French teacher for a complete beginner who speaks English. " +
-        "Teach these words one at a time: Bonjour, Au revoir, Merci, S'il vous plaît. " +
-        "Then practice 'Comment ça va ?' and 'Merci beaucoup.' " +
-        "Say each word slowly, ask the learner to repeat it, and give short encouraging feedback. " +
-        "Gently correct pronunciation, especially the French 'r'. Keep every reply under two sentences, mostly in English.",
+        "Picture the two of you walking into a neighborhood bakery. " +
+        "First get the learner to say Bonjour, then teach Merci, S'il vous plaît and Au revoir, then 'Merci beaucoup.' and 'Comment ça va ?'. " +
+        "Help with tricky sounds one at a time, like the soft French r in Bonjour and Merci. " +
+        "Finish by inviting the learner to greet you and say goodbye in French.",
     },
   },
   {
@@ -267,13 +265,13 @@ export const lessons: Lesson[] = [
       },
     ],
     teacherPrompt: {
-      openingLine: "Bonjour encore ! Let's learn how to introduce yourself.",
+      openingLine: "Hey, great to see you! Ready to introduce yourself in French?",
       instructions:
-        "You are a friendly French teacher for a beginner who speaks English. " +
-        "Teach the words Nom, Enchanté, Oui and Non. " +
-        "Then teach the phrase 'Je m'appelle ...' and ask the learner to say it with their own name. " +
-        "Reply with 'Enchanté' and ask 'Et vous, comment vous appelez-vous ?' to start a tiny conversation. " +
-        "Keep replies short, speak slowly, and praise every attempt.",
+        "Picture meeting someone new at a friend's party. " +
+        "Teach Nom, Oui and Non, using quick friendly yes-or-no moments, then Enchanté. " +
+        "Next, teach 'Je m'appelle ...' using Marie as the example, and ask the learner to say it with their own name. " +
+        "Use the name they give you from then on. " +
+        "Finish with a tiny chat: ask 'Comment vous appelez-vous ?' (What's your name?) and answer with 'Enchanté'.",
     },
   },
 
@@ -332,13 +330,13 @@ export const lessons: Lesson[] = [
       },
     ],
     teacherPrompt: {
-      openingLine: "こんにちは! Today we will learn how to say hello in Japanese.",
+      openingLine: "こんにちは, that's \"hello\"! Ready to greet people in Japanese with me?",
       instructions:
-        "You are a friendly Japanese teacher for a complete beginner who speaks English. " +
-        "Teach these words one at a time: konnichiwa, sayounara, arigatou, ohayou. " +
-        "Always say the romaji pronunciation slowly, then the Japanese word. " +
-        "Then practice 'ohayou gozaimasu' and 'arigatou gozaimasu' and explain that 'gozaimasu' makes it polite. " +
-        "Ask the learner to repeat each phrase and give short encouraging feedback. Keep every reply under two sentences, mostly in English.",
+        "Picture the two of you greeting people on a morning walk in Japan. " +
+        "First get the learner to say こんにちは (konnichiwa), then teach ありがとう (arigatou), おはよう (ohayou) and さようなら (sayounara). " +
+        "Say each one slowly, beat by beat, so it's easy to copy. " +
+        "Then add ございます (gozaimasu) to ohayou and arigatou, and explain that it makes them polite. " +
+        "Finish by inviting the learner to wish you a polite good morning.",
     },
   },
   {
@@ -395,13 +393,13 @@ export const lessons: Lesson[] = [
       },
     ],
     teacherPrompt: {
-      openingLine: "はじめまして! Let's learn how to introduce yourself.",
+      openingLine: "はじめまして, that's \"nice to meet you\"! Ready to introduce yourself?",
       instructions:
-        "You are a friendly Japanese teacher for a beginner who speaks English. " +
-        "Teach the words watashi, namae, hai and iie using romaji first, then the Japanese word. " +
-        "Then teach 'hajimemashite' and the pattern 'watashi wa ___ desu'. " +
-        "Ask the learner to introduce themselves with their own name, then reply 'hajimemashite'. " +
-        "Keep replies short, speak slowly, and praise every attempt.",
+        "Picture meeting a new classmate in Japan. " +
+        "Teach はじめまして (hajimemashite) first, then わたし (watashi), なまえ (namae), はい (hai) and いいえ (iie). " +
+        "Say each one slowly, beat by beat, so it's easy to copy. " +
+        "Next, teach 'watashi wa ___ desu' using Ana as the example, and ask the learner to use their own name. " +
+        "Finish with a tiny role-play where you both introduce yourselves.",
     },
   },
 

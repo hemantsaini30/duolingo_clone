@@ -1,6 +1,6 @@
 import "../global.css";
 
-import { ClerkProvider, useAuth } from "@clerk/expo";
+import { ClerkProvider, useAuth, useUser } from "@clerk/expo";
 import { tokenCache } from "@clerk/expo/token-cache";
 import { useFonts } from "expo-font";
 import { Stack, usePathname } from "expo-router";
@@ -9,6 +9,7 @@ import { PostHogProvider } from "posthog-react-native";
 import { useEffect, useRef } from "react";
 
 import { posthog } from "@/lib/posthog";
+import { disconnectStreamClient } from "@/lib/stream";
 import { useLanguageStore } from "@/store/languageStore";
 import { fontFiles } from "@/theme";
 
@@ -26,6 +27,7 @@ if (!publishableKey) {
 // Expo Router moves the user automatically when the sign in state or the selected language changes.
 function RootStack() {
   const { isLoaded, isSignedIn, userId } = useAuth();
+  const { user } = useUser();
   const selectedLanguage = useLanguageStore((state) => state.selectedLanguage);
   const hasHydrated = useLanguageStore((state) => state.hasHydrated);
 
@@ -39,21 +41,36 @@ function RootStack() {
     }
   }, [isReady]);
 
-  // Link PostHog events to the Clerk user. This runs after a fresh sign in and when a saved session
-  // is restored on launch. Only the Clerk user id is sent, never the email or name.
-  const identifiedUserId = useRef<string | null>(null);
+  // Link PostHog events to the Clerk user. This runs after a fresh sign in, when a saved session is
+  // restored on launch and when the language changes. PostHog only sends properties that changed.
+  // The email and name are never sent.
+  const isIdentified = useRef(false);
+  const signupDate = user?.createdAt?.toISOString();
   useEffect(() => {
-    if (!isLoaded) return;
+    if (!isReady) return;
 
     if (userId) {
-      if (identifiedUserId.current !== userId) {
-        posthog?.identify(userId);
-        identifiedUserId.current = userId;
-      }
-    } else if (identifiedUserId.current) {
+      posthog?.identify(userId, {
+        // A missing language never overwrites one saved earlier, for example on a new device
+        $set: selectedLanguage ? { preferred_language: selectedLanguage } : {},
+        $set_once: {
+          // The day the Clerk account was created, so existing users do not get today's date
+          ...(signupDate && { signup_date: signupDate }),
+          ...(!selectedLanguage && { preferred_language: null }),
+        },
+      });
+      isIdentified.current = true;
+    } else if (isIdentified.current) {
       // The user signed out (or the session ended), so stop linking new events to them
       posthog?.reset();
-      identifiedUserId.current = null;
+      isIdentified.current = false;
+    }
+  }, [isReady, userId, signupDate, selectedLanguage]);
+
+  // Close the Stream connection when the user signs out
+  useEffect(() => {
+    if (isLoaded && !userId) {
+      disconnectStreamClient();
     }
   }, [isLoaded, userId]);
 
